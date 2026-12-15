@@ -1,58 +1,148 @@
-Lab10Web - Praktikum 12: Integrasi API dan Web Dinamis
+# Lab10Web – Praktikum 12: Integrasi API dan Web Dinamis
 
-Praktikum 12 melanjutkan aplikasi modular Praktikum 10 (PHP OOP dan Framework Modular) dan Praktikum 11 (Autentikasi dan Manajemen Sesi). Ditambahkan REST API artikel yang menghasilkan JSON serta halaman demo yang memakai Fetch API (AJAX) untuk mengambil dan mengirim data tanpa memuat ulang halaman.
+## Deskripsi Project
 
-Deskripsi Project
+Praktikum 12 merupakan pengembangan dari aplikasi modular yang telah dibuat pada Praktikum 10 (PHP OOP dan Framework Modular) dan Praktikum 11 (Autentikasi dan Manajemen Sesi).
 
-Fitur Praktikum 10 (CRUD artikel, class Form, class Database, template, routing) dan Praktikum 11 (registrasi, login, logout, session, role) tetap dipertahankan. Fitur baru:
+Pada praktikum ini, aplikasi dikembangkan dengan menambahkan fitur **REST API** untuk mengelola data artikel menggunakan format JSON serta halaman demonstrasi yang memanfaatkan **Fetch API (AJAX)**. Dengan demikian, aplikasi dapat mengambil, menambahkan, memperbarui, dan menghapus data tanpa harus memuat ulang halaman.
 
-Endpoint REST API api/artikel.php yang mengirim JSON murni dengan status HTTP yang sesuai.
-Fetch GET: halaman demo menampilkan daftar artikel dengan state loading, kosong, dan error.
-Fetch POST: form pada halaman demo mengirim artikel baru tanpa reload.
-PUT, PATCH, DELETE (pengayaan) dengan validasi ID dan prepared statement.
-Autentikasi endpoint: method yang mengubah data hanya dapat dipakai pengguna yang sudah login.
-Method publik pada class Database (enkapsulasi dipertahankan; properti koneksi tidak diakses langsung).
-Kebutuhan Perangkat
-PHP 8.x
-Apache (XAMPP/Laragon) dengan mod_rewrite aktif dan AllowOverride All
-MySQL / MariaDB
-Browser modern (DevTools untuk pengujian) dan Visual Studio Code
-Opsional: Postman atau Thunder Client
-Cara Menjalankan Aplikasi
-Clone repository ke folder htdocs (XAMPP):
-bash
+### Fitur Utama
+
+Fitur dari praktikum sebelumnya tetap dipertahankan, yaitu:
+
+- CRUD artikel.
+- Class Form dan Database.
+- Template dan sistem routing.
+- Registrasi, login, dan logout.
+- Manajemen session dan role pengguna.
+
+Adapun fitur baru yang ditambahkan pada Praktikum 12 meliputi:
+
+1. REST API melalui endpoint `api/artikel.php` dengan respons JSON.
+2. Fetch GET untuk menampilkan daftar artikel.
+3. Tampilan state loading, data kosong, dan error.
+4. Fetch POST untuk menambahkan artikel tanpa reload halaman.
+5. Method PUT dan PATCH untuk memperbarui artikel.
+6. Method DELETE untuk menghapus artikel.
+7. Validasi ID dan penggunaan prepared statement.
+8. Autentikasi API untuk seluruh method yang mengubah data.
+9. Penambahan method publik pada class Database dengan tetap mempertahankan prinsip enkapsulasi.
+
+---
+
+## Kebutuhan Perangkat
+
+Perangkat lunak yang diperlukan untuk menjalankan aplikasi:
+
+- PHP 8.x
+- Apache (XAMPP atau Laragon).
+- MySQL / MariaDB.
+- Visual Studio Code.
+- Browser modern yang mendukung Fetch API.
+- DevTools untuk pengujian.
+- Postman atau Thunder Client (opsional).
+
+**Catatan:** Pastikan Apache telah mengaktifkan `mod_rewrite` dan konfigurasi `AllowOverride All`.
+
+---
+
+## Cara Menjalankan Aplikasi
+
+### 1. Clone Repository
+
+Buka terminal pada folder `htdocs` XAMPP, kemudian jalankan perintah:
+
+```bash
 git clone <url-repository> lab10_php_oop_12
+```
 
-Hasil akhir: htdocs/lab10_php_oop_12/aplikasi_modular/...
+Struktur lokasi project:
 
-Jalankan Apache dan MySQL dari XAMPP Control Panel.
-Siapkan database sesuai bagian Konfigurasi Database.
-Sesuaikan RewriteBase pada aplikasi_modular/.htaccess:
-apache
+```text
+htdocs/
+└── lab10_php_oop_12/
+    └── aplikasi_modular/
+```
+
+### 2. Jalankan XAMPP
+
+Aktifkan layanan berikut melalui XAMPP Control Panel:
+
+- Apache
+- MySQL
+
+### 3. Konfigurasi Database
+
+Buat database dan tabel sesuai dengan bagian [Konfigurasi Database](#konfigurasi-database).
+
+### 4. Sesuaikan RewriteBase
+
+Buka file `aplikasi_modular/.htaccess`, kemudian sesuaikan konfigurasi `RewriteBase` dengan nama folder project.
+
+```apache
 RewriteBase /lab10_php_oop_12/aplikasi_modular/
-Sesuaikan BASE_URL pada aplikasi_modular/assets/js/artikel-api.js dan URL <script> pada module/artikel/api-demo.php jika nama folder berbeda:
-js
+```
+
+### 5. Sesuaikan BASE_URL
+
+Buka file:
+
+`aplikasi_modular/assets/js/artikel-api.js`
+
+Sesuaikan nilai `BASE_URL` dengan lokasi folder project.
+
+```javascript
 const BASE_URL = '/lab10_php_oop_12/aplikasi_modular';
-Buka aplikasi:
+```
+
+Pastikan URL pada pemanggilan file JavaScript di `module/artikel/api-demo.php` juga menggunakan lokasi yang sesuai.
+
+### 6. Buka Aplikasi
+
+Jalankan aplikasi melalui browser:
+
+```text
 http://localhost/lab10_php_oop_12/aplikasi_modular/
-Untuk mencoba API: buka halaman demo /artikel/api-demo. Login terlebih dahulu (/auth/login) agar dapat menambah artikel.
-Konfigurasi Database
+```
 
-Edit aplikasi_modular/config.php sesuai database lokal:
+Untuk mencoba fitur REST API dan Fetch API, buka halaman:
 
-php
+```text
+http://localhost/lab10_php_oop_12/aplikasi_modular/artikel/api-demo
+```
+
+Login terlebih dahulu melalui halaman `/auth/login` untuk mencoba fitur penambahan, perubahan, dan penghapusan artikel.
+
+---
+
+## Konfigurasi Database
+
+Sesuaikan konfigurasi database pada file:
+
+`aplikasi_modular/config.php`
+
+Contoh konfigurasi:
+
+```php
 <?php
+
 $config = [
     "host"     => "localhost",
     "username" => "root",
     "password" => "",
     "db_name"  => "latihan_oop"
 ];
+```
 
-Tabel yang dipakai:
+### Struktur Tabel
 
-sql
--- Praktikum 10-11
+Tabel yang digunakan dalam aplikasi terdiri dari tabel `users` dan `artikel`.
+
+**1. Tabel Users**
+
+Digunakan untuk menyimpan data pengguna dan autentikasi pada Praktikum 11.
+
+```sql
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,
@@ -60,177 +150,397 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'user'
 );
+```
 
--- Dipakai API Praktikum 12
+**2. Tabel Artikel**
+
+Digunakan untuk menyimpan data artikel yang dikelola melalui REST API pada Praktikum 12.
+
+```sql
 CREATE TABLE artikel (
     id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(200) NOT NULL,
     isi TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+```
 
-Jangan mengunggah kredensial database produksi ke repository publik.
+> **Keamanan:** Jangan mengunggah kredensial database produksi atau informasi sensitif ke repository GitHub publik.
 
-Struktur Folder
+---
+
+## Struktur Folder Project
+
+Berikut struktur folder aplikasi setelah pengembangan Praktikum 12:
+
+```text
 lab10_php_oop_12/
 └── aplikasi_modular/
     ├── .htaccess
     ├── config.php
-    ├── index.php                  # Front controller, routing whitelist
-    ├── api/                       # [BARU]
-    │   └── artikel.php            # Endpoint REST API (JSON)
-    ├── assets/js/                 # [BARU]
-    │   └── artikel-api.js         # Fetch GET dan POST
+    ├── index.php
+    │
+    ├── api/
+    │   └── artikel.php
+    │
+    ├── assets/
+    │   └── js/
+    │       └── artikel-api.js
+    │
     ├── class/
-    │   ├── Database.php           # + getAllArticles, getArticleById, createArticle,
-    │   │                          #   updateArticle, deleteArticleById
+    │   ├── Database.php
     │   ├── Form.php
     │   └── Auth.php
+    │
     ├── module/
-    │   ├── artikel/               # index, tambah, ubah, api-demo [BARU]
-    │   ├── auth/                  # register, login, logout
-    │   ├── dashboard/             # index, profil
-    │   └── admin/                 # kelola
-    └── template/                  # header, sidebar, footer
-Dokumentasi API
+    │   ├── artikel/
+    │   │   ├── index.php
+    │   │   ├── tambah.php
+    │   │   ├── ubah.php
+    │   │   └── api-demo.php
+    │   │
+    │   ├── auth/
+    │   │   ├── register.php
+    │   │   ├── login.php
+    │   │   └── logout.php
+    │   │
+    │   ├── dashboard/
+    │   │   ├── index.php
+    │   │   └── profil.php
+    │   │
+    │   └── admin/
+    │       └── kelola.php
+    │
+    └── template/
+        ├── header.php
+        ├── sidebar.php
+        └── footer.php
+```
 
-Endpoint: http://localhost/lab10_php_oop_12/aplikasi_modular/api/artikel.php
+**Keterangan file baru pada Praktikum 12:**
 
-Semua respons berformat JSON (Content-Type: application/json; charset=utf-8).
+| File | Fungsi |
+|---|---|
+| `api/artikel.php` | Endpoint REST API untuk pengelolaan artikel. |
+| `assets/js/artikel-api.js` | Menangani komunikasi Fetch API GET dan POST. |
+| `module/artikel/api-demo.php` | Halaman demonstrasi REST API. |
+| `class/Database.php` | Penambahan method untuk mengambil, menambah, memperbarui, dan menghapus artikel. |
 
-Daftar Method
-Method	URL	Autentikasi	Fungsi
-GET	/api/artikel.php	Tidak	Mengambil daftar artikel
-POST	/api/artikel.php	Login	Menambah artikel
-PUT	/api/artikel.php?id=N	Login	Mengganti seluruh artikel
-PATCH	/api/artikel.php?id=N	Login	Mengubah sebagian artikel
-DELETE	/api/artikel.php?id=N	Login	Menghapus artikel
-GET - daftar artikel
+---
 
-Respons 200 OK:
+## Dokumentasi REST API
 
-json
+### Endpoint
+
+Alamat endpoint REST API:
+
+```text
+http://localhost/lab10_php_oop_12/aplikasi_modular/api/artikel.php
+```
+
+Seluruh respons API menggunakan format JSON dengan header:
+
+```http
+Content-Type: application/json; charset=utf-8
+```
+
+### Daftar Method API
+
+| Method | URL | Autentikasi | Fungsi |
+|---|---|---|---|
+| GET | `/api/artikel.php` | Tidak | Mengambil daftar artikel. |
+| POST | `/api/artikel.php` | Login | Menambahkan artikel. |
+| PUT | `/api/artikel.php?id=N` | Login | Mengganti seluruh data artikel. |
+| PATCH | `/api/artikel.php?id=N` | Login | Memperbarui sebagian data artikel. |
+| DELETE | `/api/artikel.php?id=N` | Login | Menghapus artikel. |
+
+### 1. GET – Mengambil Daftar Artikel
+
+Method GET digunakan untuk mengambil seluruh data artikel dari database.
+
+**Respons: 200 OK**
+
+```json
 {
-  "success": true,
-  "data": [
-    { "id": 2, "judul": "Artikel kedua", "isi": "Isi artikel kedua" },
-    { "id": 1, "judul": "Belajar API", "isi": "Isi artikel pertama" }
-  ]
+    "success": true,
+    "data": [
+        {
+            "id": 2,
+            "judul": "Artikel kedua",
+            "isi": "Isi artikel kedua"
+        },
+        {
+            "id": 1,
+            "judul": "Belajar API",
+            "isi": "Isi artikel pertama"
+        }
+    ]
 }
+```
 
-Tabel kosong menghasilkan "data": [].
+Apabila tabel artikel masih kosong, API akan menghasilkan:
 
-POST - tambah artikel
+```json
+{
+    "success": true,
+    "data": []
+}
+```
 
-Request (Content-Type: application/json):
+### 2. POST – Menambahkan Artikel
 
-json
-{ "judul": "Judul artikel", "isi": "Isi artikel" }
+Method POST digunakan untuk menambahkan artikel baru ke database.
 
-Respons 201 Created:
+**Request (Content-Type: application/json):**
 
-json
-{ "success": true, "message": "Artikel berhasil ditambahkan", "id": 3 }
+```json
+{
+    "judul": "Judul artikel",
+    "isi": "Isi artikel"
+}
+```
 
-Contoh Fetch:
+**Respons: 201 Created**
 
-js
+```json
+{
+    "success": true,
+    "message": "Artikel berhasil ditambahkan",
+    "id": 3
+}
+```
+
+**Contoh implementasi Fetch API:**
+
+```javascript
 fetch('/lab10_php_oop_12/aplikasi_modular/api/artikel.php', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ judul: 'Judul', isi: 'Isi' })
-}).then(r => r.json()).then(console.log);
-PUT dan PATCH - ubah artikel
-PUT ...?id=N mengganti seluruh resource: judul dan isi wajib dikirim.
-PATCH ...?id=N mengubah sebagian: kirim judul dan/atau isi.
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        judul: 'Judul',
+        isi: 'Isi'
+    })
+})
+.then(response => response.json())
+.then(data => console.log(data));
+```
 
-Respons 200 OK: { "success": true, "message": "Artikel berhasil diperbarui" }
+### 3. PUT dan PATCH – Memperbarui Artikel
 
-DELETE - hapus artikel
+Kedua method digunakan untuk memperbarui data artikel berdasarkan ID.
 
-DELETE ...?id=N - respons 200 OK: { "success": true, "message": "Artikel berhasil dihapus" }
+**PUT**
 
-Format Error
-json
-{ "success": false, "message": "Pesan kesalahan" }
-Status	Kondisi
-400	Input tidak valid (judul/isi kosong, ID tidak valid, JSON rusak)
-401	Belum login pada method yang mengubah data (JSON, bukan redirect)
-404	Artikel dengan ID tersebut tidak ditemukan (PUT/PATCH/DELETE)
-405	Method tidak didukung
-500	Kesalahan server (pesan umum, detail dicatat di error_log)
-Autentikasi
+Mengganti seluruh data artikel. Field `judul` dan `isi` wajib dikirim.
 
-API memakai session cookie dari login Praktikum 11. Endpoint memeriksa $_SESSION['user'] untuk method POST, PUT, PATCH, dan DELETE. GET dapat diakses tanpa login. Karena memakai cookie session, pada implementasi produksi perlu ditambahkan perlindungan CSRF (token) dan HTTPS.
+Contoh URL:
 
-Daftar Route Aplikasi
+```text
+/api/artikel.php?id=3
+```
 
-Base URL: http://localhost/lab10_php_oop_12/aplikasi_modular
+**PATCH**
 
-Route	Akses	Keterangan
-/artikel/index	Publik	Daftar artikel (Praktikum 10)
-/artikel/tambah	Login	Tambah artikel
-/artikel/ubah	Login	Ubah artikel
-/artikel/api-demo	Publik	Halaman demo Fetch/API (baru)
-/auth/register	Publik	Registrasi
-/auth/login	Publik	Login
-/auth/logout	Publik	Logout
-/dashboard/index	Login	Dashboard
-/dashboard/profil	Login	Profil
-/admin/kelola	Login + role admin	Kelola pengguna
-/api/artikel.php	Lihat tabel method	Endpoint REST API (file mandiri)
-Langkah Pengujian
-No	Skenario	Hasil yang diharapkan
-1	GET endpoint artikel	Status 200 dan JSON daftar artikel
-2	GET saat tabel kosong	"data": []
-3	POST tanpa judul/isi	Status 400 dan pesan validasi
-4	POST tanpa login	Status 401 dan JSON (bukan redirect HTML)
-5	POST valid setelah login	Status 201 dan data tersimpan
-6	Method tidak didukung	Status 405
-7	Database tidak tersedia	Status 500 dengan pesan umum
-8	Fetch gagal jaringan	Pesan error terlihat di halaman
-9	Data berisi karakter HTML	Tampil sebagai teks, tidak dieksekusi
+Memperbarui sebagian data artikel. Pengguna dapat mengirim salah satu atau kedua field, yaitu `judul` dan `isi`.
 
-Alat pengujian: DevTools -> Network (URL, method, status, payload, response), Console (error JavaScript), phpMyAdmin (data tersimpan), dan opsional Postman/Thunder Client.
+Contoh URL:
 
-Screenshot Hasil Pengujian
+```text
+/api/artikel.php?id=3
+```
 
-Simpan gambar di folder screenshots/ pada root repository, lalu hapus baris > [HASIL SCREENSHOT] setelah gambar ditambahkan.
+**Respons: 200 OK**
 
-JSON endpoint
+```json
+{
+    "success": true,
+    "message": "Artikel berhasil diperbarui"
+}
+```
 
-[HASIL SCREENSHOT] JSON endpoint GET - screenshots/json-endpoint.png
+### 4. DELETE – Menghapus Artikel
 
-Halaman demo
+Method DELETE digunakan untuk menghapus artikel berdasarkan ID.
 
-[HASIL SCREENSHOT] Halaman artikel/api-demo - screenshots/halaman-demo.png
+Contoh URL:
 
-Network GET
+```text
+/api/artikel.php?id=3
+```
 
-[HASIL SCREENSHOT] Network tab: GET (status 200, response JSON) - screenshots/network-get.png
+**Respons: 200 OK**
 
-Network POST
+```json
+{
+    "success": true,
+    "message": "Artikel berhasil dihapus"
+}
+```
 
-[HASIL SCREENSHOT] Network tab: POST (payload, status 201) - screenshots/network-post.png
+---
 
-Data tersimpan
+## Format Error dan HTTP Status
 
-[HASIL SCREENSHOT] Data tersimpan di phpMyAdmin - screenshots/data-tersimpan.png
+Apabila terjadi kesalahan saat menjalankan API, sistem akan memberikan respons JSON.
 
-POST tanpa login
+Contoh:
 
-[HASIL SCREENSHOT] POST tanpa login (401) - screenshots/post-401.png
+```json
+{
+    "success": false,
+    "message": "Pesan kesalahan"
+}
+```
 
-Input tidak valid
+Daftar HTTP status yang digunakan:
 
-[HASIL SCREENSHOT] Input tidak valid ditolak (400) - screenshots/post-400.png
+| Status | Keterangan |
+|---|---|
+| 200 | Permintaan berhasil diproses. |
+| 201 | Data berhasil dibuat. |
+| 400 | Input tidak valid, ID tidak valid, atau JSON rusak. |
+| 401 | Pengguna belum login untuk method yang membutuhkan autentikasi. |
+| 404 | Artikel dengan ID yang diminta tidak ditemukan. |
+| 405 | HTTP method tidak didukung. |
+| 500 | Terjadi kesalahan pada server atau database. |
 
-Kendala dan Debugging
-Gejala	Pemeriksaan / perbaikan
-response.json() error	Lihat Network -> Response; hapus output/spasi sebelum <?php di endpoint
-Cannot redeclare ... di Database	Nama method baru bentrok dengan method lama; ganti salah satu
-POST selalu 401	Pastikan sudah login dan session_start() ada di api/artikel.php
-404 pada api-demo	Daftarkan route artikel/api-demo di whitelist index.php
-Data tidak muncul ("data": [])	Cek nama tabel/kolom artikel dan isi tabel di phpMyAdmin
-Fetch ke URL salah (404)	Samakan BASE_URL di artikel-api.js dengan nama folder project
-500 saat GET	Periksa config.php, service MySQL, dan error_log Apache
+---
+
+## Autentikasi REST API
+
+REST API menggunakan mekanisme session cookie yang telah diterapkan pada Praktikum 11.
+
+Ketentuan autentikasi:
+
+- GET dapat diakses tanpa login.
+- POST hanya dapat digunakan oleh pengguna yang sudah login.
+- PUT hanya dapat digunakan oleh pengguna yang sudah login.
+- PATCH hanya dapat digunakan oleh pengguna yang sudah login.
+- DELETE hanya dapat digunakan oleh pengguna yang sudah login.
+
+Endpoint memeriksa keberadaan `$_SESSION['user']` untuk memastikan pengguna telah melakukan autentikasi.
+
+Apabila pengguna belum login dan mencoba menggunakan method yang mengubah data, API akan memberikan status HTTP `401 Unauthorized` dalam format JSON, bukan melakukan redirect ke halaman login.
+
+**Catatan keamanan:** Untuk penggunaan pada lingkungan produksi, diperlukan perlindungan tambahan seperti CSRF token dan koneksi HTTPS.
+
+---
+
+## Daftar Route Aplikasi
+
+Base URL:
+
+```text
+http://localhost/lab10_php_oop_12/aplikasi_modular
+```
+
+| Route | Hak Akses | Keterangan |
+|---|---|---|
+| `/artikel/index` | Publik | Menampilkan daftar artikel. |
+| `/artikel/tambah` | Login | Menambahkan artikel. |
+| `/artikel/ubah` | Login | Memperbarui artikel. |
+| `/artikel/api-demo` | Publik | Halaman demonstrasi Fetch API. |
+| `/auth/register` | Publik | Registrasi pengguna. |
+| `/auth/login` | Publik | Login pengguna. |
+| `/auth/logout` | Publik | Logout pengguna. |
+| `/dashboard/index` | Login | Halaman dashboard. |
+| `/dashboard/profil` | Login | Halaman profil pengguna. |
+| `/admin/kelola` | Login + Admin | Mengelola pengguna. |
+| `/api/artikel.php` | Sesuai method API | Endpoint REST API. |
+
+---
+
+## Langkah Pengujian
+
+Pengujian dilakukan untuk memastikan seluruh fitur REST API dan Fetch API berjalan sesuai dengan fungsinya.
+
+| No. | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | GET endpoint artikel | Status 200 dan JSON daftar artikel. |
+| 2 | GET ketika tabel kosong | Menghasilkan `"data": []`. |
+| 3 | POST tanpa judul atau isi | Status 400 dan pesan validasi. |
+| 4 | POST tanpa login | Status 401 dan respons JSON. |
+| 5 | POST valid setelah login | Status 201 dan data tersimpan. |
+| 6 | Menggunakan method tidak didukung | Status 405. |
+| 7 | Database tidak tersedia | Status 500 dengan pesan umum. |
+| 8 | Fetch mengalami kegagalan jaringan | Pesan error ditampilkan pada halaman. |
+| 9 | Data mengandung karakter HTML | Ditampilkan sebagai teks dan tidak dieksekusi. |
+
+### Alat Pengujian
+
+Beberapa alat yang digunakan untuk melakukan pengujian:
+
+- **Browser DevTools – Network:** Memeriksa URL, HTTP method, status, payload, dan response.
+- **Browser DevTools – Console:** Memeriksa kesalahan JavaScript.
+- **phpMyAdmin:** Memastikan data berhasil tersimpan di database.
+- **Postman / Thunder Client:** Menguji endpoint API secara manual (opsional).
+
+---
+
+## Screenshot Hasil Pengujian
+
+Berikut dokumentasi hasil implementasi dan pengujian Praktikum 12.
+
+Simpan seluruh gambar hasil pengujian ke dalam folder `screenshots/` pada root repository GitHub.
+
+### 1. JSON Endpoint GET
+
+Menampilkan hasil respons JSON dari endpoint REST API ketika mengambil daftar artikel.
+
+<img width="940" height="97" alt="image" src="https://github.com/user-attachments/assets/3b727e17-f68b-4f7b-8dce-e5af7842c215" />
+
+### 2. Halaman Demo Fetch API
+
+Menampilkan halaman demonstrasi artikel yang menggunakan Fetch API.
+
+<img width="653" height="234" alt="image" src="https://github.com/user-attachments/assets/06b85ad8-6cea-4bd4-8d7d-3430e9c3478f" />
+
+### 3. Network GET
+
+Menampilkan proses pengambilan data artikel melalui Fetch API dengan status HTTP 200.
+
+<img width="818" height="245" alt="image" src="https://github.com/user-attachments/assets/1cc2a197-3990-405f-a7e8-520345682f7e" />
+
+### 4. Network POST
+
+Menampilkan proses pengiriman data artikel melalui Fetch API dengan status HTTP 201.
+
+<img width="835" height="461" alt="image" src="https://github.com/user-attachments/assets/55abffa3-a8ae-4675-bf21-d3cc73f54aee" />
+
+### 5. Data Berhasil Tersimpan
+
+Menampilkan data artikel yang berhasil disimpan ke database melalui phpMyAdmin.
+
+<img width="940" height="140" alt="image" src="https://github.com/user-attachments/assets/185db7b1-8304-42ee-9afb-d8b38076759b" />
+
+### 6. POST Tanpa Login
+
+Menampilkan hasil pengujian autentikasi ketika pengguna mencoba menambahkan artikel tanpa login.
+
+<img width="940" height="271" alt="image" src="https://github.com/user-attachments/assets/2d27ec00-2bbd-46e1-8e74-382fbb6c9c7f" />
+
+### 7. Input Tidak Valid
+
+Menampilkan hasil validasi ketika pengguna mengirimkan data artikel yang tidak lengkap.
+
+<img width="818" height="124" alt="image" src="https://github.com/user-attachments/assets/2e20ae13-eb0b-401f-970f-8e1fb15e8ccc" />
+
+---
+
+## Kendala dan Debugging
+
+Berikut beberapa kendala yang mungkin ditemukan selama proses implementasi beserta pemeriksaannya.
+
+| Kendala | Pemeriksaan / Solusi |
+|---|---|
+| `response.json()` error | Periksa Network → Response dan pastikan endpoint tidak menghasilkan output tambahan sebelum JSON. |
+| `Cannot redeclare ...` pada Database | Periksa kemungkinan nama method baru bentrok dengan method yang sudah ada. |
+| POST selalu menghasilkan 401 | Pastikan pengguna sudah login dan `session_start()` dipanggil pada endpoint API. |
+| 404 pada halaman api-demo | Pastikan route `artikel/api-demo` telah didaftarkan pada whitelist di `index.php`. |
+| Data tidak muncul (`data: []`) | Periksa nama tabel, kolom, dan isi tabel artikel di phpMyAdmin. |
+| Fetch menggunakan URL yang salah | Sesuaikan `BASE_URL` pada file `artikel-api.js` dengan lokasi folder project. |
+| Status 500 ketika GET | Periksa `config.php`, layanan MySQL, dan `error_log` Apache. |
+
+---
